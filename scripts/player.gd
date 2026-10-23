@@ -3,6 +3,7 @@ extends Node3D
 @onready var main_camera: Camera3D = %MainCamera
 @onready var projectile_label: Label = %ProjectileLabel
 @onready var game_manager: Node = %GameManager
+@onready var crosshair: Control = %CrossHairControl
 
 var projectile_scene = preload("res://scenes/projectile.tscn")
 
@@ -13,6 +14,8 @@ var current_projectiles = max_projectiles;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	
 	current_projectiles = max_projectiles;
 	update_projectile_label()
 	
@@ -21,6 +24,8 @@ func update_projectile_label() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
+	crosshair.global_position = get_viewport().get_mouse_position()
+	
 	if Input.is_action_just_pressed("fire"):
 		print("Fire!")
 		fire()
@@ -49,6 +54,9 @@ func fire():
 	# calculat the direction and apply impulse force
 	var body = projectile.get_node("RigidBody3D")
 
-	var direction = -main_camera.global_transform.basis.z.normalized()
+	# var direction = -main_camera.global_transform.basis.z.normalized()
+	# Shoot towards crosshair / mouse position
+	var crosshair_position = get_viewport().get_mouse_position()
+	var direction = main_camera.project_ray_normal(crosshair_position)
 
 	body.apply_central_impulse(direction * force)

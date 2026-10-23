@@ -28,10 +28,10 @@ func _unhandled_input(event):
 
 		rotation.x = pitch
 		
-	if event.is_action_pressed("camera_zoom_in"):
+	elif Input.is_action_pressed("camera_zoom_in"):
 		zoom(-zoom_speed)
 
-	if event.is_action_pressed("camera_zoom_out"):
+	elif Input.is_action_pressed("camera_zoom_out"):
 		zoom(zoom_speed)
 		
 func zoom(amount: float):

@@ -347,11 +347,29 @@ offset_bottom = 49.0
 text = "Time: 60s"
 label_settings = SubResource("LabelSettings_iywne")
 
+[node name="CrossHairControl" type="Control" parent="UI" unique_id=521158230]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 500.0
+offset_top = 250.0
+offset_right = 501.0
+offset_bottom = 251.0
+
+[node name="VerticalLine2D" type="Line2D" parent="UI/CrossHairControl" unique_id=754397658]
+points = PackedVector2Array(4, 0, 0, 0)
+width = 100.0
+
+[node name="HorizontalLine2D" type="Line2D" parent="UI/CrossHairControl" unique_id=756011313]
+position = Vector2(2, -3)
+points = PackedVector2Array(0, 4, 0, 0)
+width = 100.0
+
 [node name="PhysicsCube" parent="." unique_id=539031919 instance=ExtResource("6_p57ef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 0)
 
 [node name="PhysicsCube2" parent="." unique_id=1084628744 instance=ExtResource("8_gee14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8.5, 0)
 
-[connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_level_timer_timeout"]
 [connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_game_over_timer_timeout"]
+[connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_level_timer_timeout"]
