@@ -2,6 +2,8 @@ extends Node
 
 @onready var game_over_label: Label = %GameOverLabel
 @onready var score_label: Label = %ScoreLabel
+@onready var player: Node3D = %Player
+@onready var game_over_timer: Timer = $GameOverTimer
 
 const win_treshold = 0.7
 const score_per_block = 10
@@ -27,8 +29,15 @@ func _physics_process(delta: float) -> void:
 	var current_score : int = num_blocks_fallen * score_per_block;
 	score_label.text = "Score: " + str(current_score)
 	
+	# end game if the set percentage amount of blocks have fallen
 	if num_blocks_fallen / total_block_amount > win_treshold:
 		end_game()
+	elif player.current_projectiles <= 0 && game_over_timer.paused:
+		game_over_timer.start()
+	
+func _on_game_over_timer_timeout() -> void:
+	end_game()
+	
 
 func end_game() -> void:
 	game_over_label.visible = true

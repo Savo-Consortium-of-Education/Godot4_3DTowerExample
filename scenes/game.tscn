@@ -21,6 +21,10 @@ font_size = 35
 unique_name_in_owner = true
 script = ExtResource("1_lbhrr")
 
+[node name="GameOverTimer" type="Timer" parent="GameManager" unique_id=2080205228]
+wait_time = 5.0
+one_shot = true
+
 [node name="CameraPivot" type="Node3D" parent="." unique_id=74916802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.117821, 0)
 script = ExtResource("1_lnu2h")
@@ -257,6 +261,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 7.5, -1)
 shape = SubResource("WorldBoundaryShape3D_uwrxv")
 
 [node name="Player" type="Node3D" parent="." unique_id=159093307]
+unique_name_in_owner = true
 script = ExtResource("2_yqjtg")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1184832044]
@@ -285,3 +290,5 @@ offset_right = 214.0
 offset_bottom = 94.54
 text = "Projectiles: 0"
 label_settings = SubResource("LabelSettings_iywne")
+
+[connection signal="timeout" from="GameManager/GameOverTimer" to="GameManager" method="_on_game_over_timer_timeout"]
