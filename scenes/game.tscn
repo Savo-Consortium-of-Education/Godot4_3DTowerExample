@@ -32,6 +32,8 @@ one_shot = true
 [node name="CameraPivot" type="Node3D" parent="." unique_id=74916802]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.117821, 0)
 script = ExtResource("1_lnu2h")
+min_zoom = 7.0
+max_zoom = 15.0
 
 [node name="MainCamera" type="Camera3D" parent="CameraPivot" unique_id=1314569151]
 unique_name_in_owner = true
