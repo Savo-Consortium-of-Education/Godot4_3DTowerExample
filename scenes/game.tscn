@@ -1,0 +1,279 @@
+[gd_scene format=3 uid="uid://clbmvjws3t7"]
+
+[ext_resource type="Script" uid="uid://dl3iccq4e56wt" path="res://scripts/game_manager.gd" id="1_lbhrr"]
+[ext_resource type="Script" uid="uid://crem32u7ln70j" path="res://scripts/camera_pivot.gd" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://belral6535r12" path="res://scenes/physics_cube.tscn" id="1_uwrxv"]
+[ext_resource type="Script" uid="uid://dyg1kw81msklh" path="res://scripts/player.gd" id="2_yqjtg"]
+
+[sub_resource type="Environment" id="Environment_uwrxv"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uwrxv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lbhrr"]
+font_size = 100
+
+[sub_resource type="LabelSettings" id="LabelSettings_iywne"]
+font_size = 35
+
+[node name="Root" type="Node3D" unique_id=1763233304]
+
+[node name="GameManager" type="Node" parent="." unique_id=845734786]
+unique_name_in_owner = true
+script = ExtResource("1_lbhrr")
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=74916802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.117821, 0)
+script = ExtResource("1_lnu2h")
+
+[node name="MainCamera" type="Camera3D" parent="CameraPivot" unique_id=1314569151]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 10)
+environment = SubResource("Environment_uwrxv")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=946478496]
+transform = Transform3D(0.768047, 0.45782337, -0.44777405, 0, 0.699217, 0.7149095, 0.6403935, -0.54908407, 0.53703153, -10.578014, 4.764577, 3.806106)
+
+[node name="TowerRoot" type="Node" parent="." unique_id=716282404]
+
+[node name="PhysicsCube" parent="TowerRoot" unique_id=567394520 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="PhysicsCube2" parent="TowerRoot" unique_id=2121953177 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 0)
+
+[node name="PhysicsCube3" parent="TowerRoot" unique_id=474275148 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 0)
+
+[node name="PhysicsCube4" parent="TowerRoot" unique_id=1186366660 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1)
+
+[node name="PhysicsCube5" parent="TowerRoot" unique_id=921670368 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 1)
+
+[node name="PhysicsCube6" parent="TowerRoot" unique_id=327280153 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 1)
+
+[node name="PhysicsCube7" parent="TowerRoot" unique_id=51449138 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
+
+[node name="PhysicsCube8" parent="TowerRoot" unique_id=551569553 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -1)
+
+[node name="PhysicsCube9" parent="TowerRoot" unique_id=2081983747 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -1)
+
+[node name="PhysicsCube10" parent="TowerRoot" unique_id=1733119965 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="PhysicsCube11" parent="TowerRoot" unique_id=1799787614 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 0)
+
+[node name="PhysicsCube12" parent="TowerRoot" unique_id=1143396281 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, 0)
+
+[node name="PhysicsCube13" parent="TowerRoot" unique_id=794321779 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1)
+
+[node name="PhysicsCube14" parent="TowerRoot" unique_id=1440792413 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 1)
+
+[node name="PhysicsCube15" parent="TowerRoot" unique_id=225230798 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, 1)
+
+[node name="PhysicsCube16" parent="TowerRoot" unique_id=698221016 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1)
+
+[node name="PhysicsCube17" parent="TowerRoot" unique_id=986569352 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, -1)
+
+[node name="PhysicsCube18" parent="TowerRoot" unique_id=1953377783 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, -1)
+
+[node name="PhysicsCube19" parent="TowerRoot" unique_id=826705708 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 0)
+
+[node name="PhysicsCube20" parent="TowerRoot" unique_id=921609770 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.5, 0)
+
+[node name="PhysicsCube21" parent="TowerRoot" unique_id=1832031431 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.5, 0)
+
+[node name="PhysicsCube22" parent="TowerRoot" unique_id=662179869 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, 1)
+
+[node name="PhysicsCube23" parent="TowerRoot" unique_id=1515385588 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.5, 1)
+
+[node name="PhysicsCube24" parent="TowerRoot" unique_id=1383500904 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.5, 1)
+
+[node name="PhysicsCube25" parent="TowerRoot" unique_id=77090214 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -1)
+
+[node name="PhysicsCube26" parent="TowerRoot" unique_id=782527141 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.5, -1)
+
+[node name="PhysicsCube27" parent="TowerRoot" unique_id=1506262408 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.5, -1)
+
+[node name="PhysicsCube28" parent="TowerRoot" unique_id=1912176943 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+
+[node name="PhysicsCube29" parent="TowerRoot" unique_id=226289287 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.5, 0)
+
+[node name="PhysicsCube30" parent="TowerRoot" unique_id=1933743643 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.5, 0)
+
+[node name="PhysicsCube31" parent="TowerRoot" unique_id=185905792 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 1)
+
+[node name="PhysicsCube32" parent="TowerRoot" unique_id=723485224 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.5, 1)
+
+[node name="PhysicsCube33" parent="TowerRoot" unique_id=365824318 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.5, 1)
+
+[node name="PhysicsCube34" parent="TowerRoot" unique_id=85790768 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, -1)
+
+[node name="PhysicsCube35" parent="TowerRoot" unique_id=1053483074 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 3.5, -1)
+
+[node name="PhysicsCube36" parent="TowerRoot" unique_id=1564687139 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.5, -1)
+
+[node name="PhysicsCube37" parent="TowerRoot" unique_id=1361008288 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 0)
+
+[node name="PhysicsCube38" parent="TowerRoot" unique_id=958094167 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.5, 0)
+
+[node name="PhysicsCube39" parent="TowerRoot" unique_id=1427275025 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.5, 0)
+
+[node name="PhysicsCube40" parent="TowerRoot" unique_id=726709666 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 1)
+
+[node name="PhysicsCube41" parent="TowerRoot" unique_id=1505254056 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.5, 1)
+
+[node name="PhysicsCube42" parent="TowerRoot" unique_id=1651723782 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.5, 1)
+
+[node name="PhysicsCube43" parent="TowerRoot" unique_id=69408806 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -1)
+
+[node name="PhysicsCube44" parent="TowerRoot" unique_id=444409718 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 4.5, -1)
+
+[node name="PhysicsCube45" parent="TowerRoot" unique_id=365835486 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.5, -1)
+
+[node name="PhysicsCube46" parent="TowerRoot" unique_id=876803054 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+
+[node name="PhysicsCube47" parent="TowerRoot" unique_id=407010143 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5.5, 0)
+
+[node name="PhysicsCube48" parent="TowerRoot" unique_id=326309351 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 5.5, 0)
+
+[node name="PhysicsCube49" parent="TowerRoot" unique_id=1265480836 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 1)
+
+[node name="PhysicsCube50" parent="TowerRoot" unique_id=1774239005 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5.5, 1)
+
+[node name="PhysicsCube51" parent="TowerRoot" unique_id=342174550 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 5.5, 1)
+
+[node name="PhysicsCube52" parent="TowerRoot" unique_id=437903788 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -1)
+
+[node name="PhysicsCube53" parent="TowerRoot" unique_id=1450012499 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 5.5, -1)
+
+[node name="PhysicsCube54" parent="TowerRoot" unique_id=1164340842 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 5.5, -1)
+
+[node name="PhysicsCube55" parent="TowerRoot" unique_id=1410147540 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 0)
+
+[node name="PhysicsCube56" parent="TowerRoot" unique_id=822335054 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 6.5, 0)
+
+[node name="PhysicsCube57" parent="TowerRoot" unique_id=166437928 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 6.5, 0)
+
+[node name="PhysicsCube58" parent="TowerRoot" unique_id=570640059 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, 1)
+
+[node name="PhysicsCube59" parent="TowerRoot" unique_id=872600026 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 6.5, 1)
+
+[node name="PhysicsCube60" parent="TowerRoot" unique_id=191826776 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 6.5, 1)
+
+[node name="PhysicsCube61" parent="TowerRoot" unique_id=1801615789 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.5, -1)
+
+[node name="PhysicsCube62" parent="TowerRoot" unique_id=1876844161 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 6.5, -1)
+
+[node name="PhysicsCube63" parent="TowerRoot" unique_id=1226934473 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 6.5, -1)
+
+[node name="PhysicsCube64" parent="TowerRoot" unique_id=1657327190 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 0)
+
+[node name="PhysicsCube65" parent="TowerRoot" unique_id=346327760 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 7.5, 0)
+
+[node name="PhysicsCube66" parent="TowerRoot" unique_id=1036145015 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 7.5, 0)
+
+[node name="PhysicsCube67" parent="TowerRoot" unique_id=1288812353 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, 1)
+
+[node name="PhysicsCube68" parent="TowerRoot" unique_id=1598628648 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 7.5, 1)
+
+[node name="PhysicsCube69" parent="TowerRoot" unique_id=939574762 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 7.5, 1)
+
+[node name="PhysicsCube70" parent="TowerRoot" unique_id=391459287 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5, -1)
+
+[node name="PhysicsCube71" parent="TowerRoot" unique_id=2147435195 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 7.5, -1)
+
+[node name="PhysicsCube72" parent="TowerRoot" unique_id=1627930269 instance=ExtResource("1_uwrxv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 7.5, -1)
+
+[node name="WorldEdge" type="StaticBody3D" parent="." unique_id=2108181570]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEdge" unique_id=1267658711]
+shape = SubResource("WorldBoundaryShape3D_uwrxv")
+
+[node name="Player" type="Node3D" parent="." unique_id=159093307]
+script = ExtResource("2_yqjtg")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1184832044]
+
+[node name="GameOverLabel" type="Label" parent="UI" unique_id=892076724]
+unique_name_in_owner = true
+visible = false
+offset_left = 250.0
+offset_top = 230.0
+offset_right = 851.00024
+offset_bottom = 367.00003
+text = "GAME OVER!"
+label_settings = SubResource("LabelSettings_lbhrr")
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=619618513]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_iywne")

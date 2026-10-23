@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://belral6535r12"]
+
+[ext_resource type="Script" uid="uid://ch0jv3e5perew" path="res://scenes/physics_cube.gd" id="1_sviwk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uk3l0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_uk3l0"]
+
+[node name="PhysicsCube" type="Node3D" unique_id=567394520]
+script = ExtResource("1_sviwk")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1348445736]
+mass = 10.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=629496723]
+shape = SubResource("BoxShape3D_uk3l0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1529068492]
+mesh = SubResource("BoxMesh_uk3l0")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cs8e3k8fpcdpi"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_6aapk"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6aapk"]
+
+[node name="Projectile" type="Node3D" unique_id=1179322275]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=264630519]
+mass = 50.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1152916899]
+mesh = SubResource("SphereMesh_6aapk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1563591783]
+shape = SubResource("SphereShape3D_6aapk")
