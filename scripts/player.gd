@@ -8,7 +8,7 @@ extends Node3D
 var projectile_scene = preload("res://scenes/projectile.tscn")
 
 const max_projectiles = 3;
-const force = 1000;
+const force = 750;
 
 var current_projectiles = max_projectiles;
 
