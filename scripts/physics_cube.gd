@@ -4,6 +4,8 @@ extends Node3D
 
 @onready var body: RigidBody3D = $RigidBody3D
 
+@export var score: int;
+
 var original_y = 0;
 
 func has_fallen() -> bool:

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dmep40hy3yrkq"]
+
+[ext_resource type="PackedScene" uid="uid://belral6535r12" path="res://scenes/blocks/physics_cube.tscn" id="1_eo0sl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eo0sl"]
+albedo_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+
+[node name="PhysicsCube" unique_id=567394520 instance=ExtResource("1_eo0sl")]
+score = 0
+
+[node name="RigidBody3D" parent="." index="0" unique_id=1348445736]
+freeze = true
+
+[node name="MeshInstance3D" parent="RigidBody3D" index="1" unique_id=1529068492]
+surface_material_override/0 = SubResource("StandardMaterial3D_eo0sl")
