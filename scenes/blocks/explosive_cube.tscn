@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bxqutfdp02qp7"]
+
+[ext_resource type="PackedScene" uid="uid://belral6535r12" path="res://scenes/blocks/physics_cube.tscn" id="1_qh0yn"]
+[ext_resource type="Script" uid="uid://bnhkrbtd5j4ho" path="res://scripts/explosive_cube.gd" id="2_r7woe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qh0yn"]
+albedo_color = Color(1, 0.5176471, 0.22352941, 1)
+
+[node name="PhysicsCube" unique_id=567394520 instance=ExtResource("1_qh0yn")]
+script = ExtResource("2_r7woe")
+explosion_radius = 5.0
+explosion_force = 200.0
+
+[node name="MeshInstance3D" parent="RigidBody3D" parent_id_path=PackedInt32Array(1348445736) index="1" unique_id=1529068492]
+surface_material_override/0 = SubResource("StandardMaterial3D_qh0yn")
+
+[connection signal="body_entered" from="RigidBody3D" to="." method="_on_rigid_body_3d_body_entered"]

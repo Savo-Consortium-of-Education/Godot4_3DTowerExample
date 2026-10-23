@@ -34,6 +34,7 @@ func fire():
 	
 	# instantiate projectile
 	var projectile = projectile_scene.instantiate()
+	projectile.add_to_group("projectiles")
 
 	# Add to current scene
 	get_tree().current_scene.add_child(projectile)

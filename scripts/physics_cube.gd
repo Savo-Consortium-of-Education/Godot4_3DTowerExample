@@ -22,7 +22,3 @@ func has_tipped_over() -> bool:
 func _ready() -> void:
 	original_y = body.global_position.y
 	add_to_group("tower_blocks")
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass

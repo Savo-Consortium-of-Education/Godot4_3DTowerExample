@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://dmep40hy3yrkq" path="res://scenes/blocks/static_cube.tscn" id="4_iywne"]
 [ext_resource type="PackedScene" uid="uid://bok5sxvi603ia" path="res://scenes/blocks/red_cube.tscn" id="5_u5sy4"]
 [ext_resource type="PackedScene" uid="uid://cujhmjgkx5gb8" path="res://scenes/blocks/golden_cube.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bxqutfdp02qp7" path="res://scenes/blocks/explosive_cube.tscn" id="8_gee14"]
 
 [sub_resource type="Environment" id="Environment_uwrxv"]
 
@@ -338,5 +339,8 @@ label_settings = SubResource("LabelSettings_iywne")
 
 [node name="PhysicsCube" parent="." unique_id=539031919 instance=ExtResource("6_p57ef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 0)
+
+[node name="PhysicsCube2" parent="." unique_id=1084628744 instance=ExtResource("8_gee14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8.5, 0)
 
 [connection signal="timeout" from="GameManager/GameOverTimer" to="GameManager" method="_on_game_over_timer_timeout"]
