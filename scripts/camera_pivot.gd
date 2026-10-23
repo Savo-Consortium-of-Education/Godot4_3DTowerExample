@@ -12,7 +12,7 @@ extends Node3D
 
 var pitch := 0.0
 
-func _unhandled_input(event):
+func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.is_action_pressed("camera_rotate"):
 
 		# Horizontal rotation around tower
@@ -28,10 +28,10 @@ func _unhandled_input(event):
 
 		rotation.x = pitch
 		
-	elif Input.is_action_pressed("camera_zoom_in"):
+	elif event.is_action_pressed("camera_zoom_in"):
 		zoom(-zoom_speed)
 
-	elif Input.is_action_pressed("camera_zoom_out"):
+	elif event.is_action_pressed("camera_zoom_out"):
 		zoom(zoom_speed)
 		
 func zoom(amount: float):
