@@ -3,12 +3,35 @@ extends Node
 @onready var game_over_label: Label = %GameOverLabel
 @onready var score_label: Label = %ScoreLabel
 @onready var player: Node3D = %Player
-@onready var game_over_timer: Timer = $GameOverTimer
+
+@onready var level_timer: Timer = $LevelTimer
+
+@onready var timer_label: Label = %TimerLabel
+
+var last_projectile = false
 
 const win_treshold = 0.7
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _physics_process(delta: float) -> void:
+func _ready() -> void:
+	last_projectile = false;
+	level_timer.start()
+
+func _on_level_timer_timeout() -> void:
+	end_game()
+
+func _process(_delta: float) -> void:
+	if last_projectile:
+		return
+	
+	var time_left = level_timer.time_left;
+	var seconds = int(time_left)
+	var millis = int((time_left - seconds) * 100)
+	
+	var time_formatted = "%02d.%02d" % [seconds, millis]
+	
+	timer_label.text = "Timer: " + time_formatted + " s"
+
+func _physics_process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("reset_game"):
 		get_tree().reload_current_scene()
@@ -34,12 +57,12 @@ func _physics_process(delta: float) -> void:
 	# end game if the set percentage amount of blocks have fallen
 	if num_blocks_fallen / total_block_amount > win_treshold:
 		end_game()
-	elif player.current_projectiles <= 0 && game_over_timer.paused:
-		game_over_timer.start()
-	
-func _on_game_over_timer_timeout() -> void:
-	end_game()
-	
+
+func last_projectile_fired() -> void:
+	last_projectile = true
+	level_timer.stop()
+	level_timer.wait_time = 5.0
+	level_timer.start()
 
 func end_game() -> void:
 	game_over_label.visible = true

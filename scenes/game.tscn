@@ -25,8 +25,8 @@ font_size = 35
 unique_name_in_owner = true
 script = ExtResource("1_lbhrr")
 
-[node name="GameOverTimer" type="Timer" parent="GameManager" unique_id=2080205228]
-wait_time = 5.0
+[node name="LevelTimer" type="Timer" parent="GameManager" unique_id=2062191233]
+wait_time = 30.0
 one_shot = true
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=74916802]
@@ -337,10 +337,19 @@ offset_bottom = 94.54
 text = "Projectiles: 0"
 label_settings = SubResource("LabelSettings_iywne")
 
+[node name="TimerLabel" type="Label" parent="UI" unique_id=7239493]
+unique_name_in_owner = true
+offset_left = 500.0
+offset_right = 632.0
+offset_bottom = 49.0
+text = "Time: 60s"
+label_settings = SubResource("LabelSettings_iywne")
+
 [node name="PhysicsCube" parent="." unique_id=539031919 instance=ExtResource("6_p57ef")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 0)
 
 [node name="PhysicsCube2" parent="." unique_id=1084628744 instance=ExtResource("8_gee14")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8.5, 0)
 
-[connection signal="timeout" from="GameManager/GameOverTimer" to="GameManager" method="_on_game_over_timer_timeout"]
+[connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_level_timer_timeout"]
+[connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_game_over_timer_timeout"]

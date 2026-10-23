@@ -2,6 +2,7 @@ extends Node3D
 
 @onready var main_camera: Camera3D = %MainCamera
 @onready var projectile_label: Label = %ProjectileLabel
+@onready var game_manager: Node = %GameManager
 
 var projectile_scene = preload("res://scenes/projectile.tscn")
 
@@ -19,7 +20,7 @@ func update_projectile_label() -> void:
 	projectile_label.text = "Projectiles: " + str(current_projectiles)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("fire"):
 		print("Fire!")
 		fire()
@@ -31,6 +32,9 @@ func fire():
 	# subtract one from the amount of projectiles
 	current_projectiles -= 1
 	update_projectile_label()
+	
+	if current_projectiles <= 0:
+		game_manager.last_projectile_fired()
 	
 	# instantiate projectile
 	var projectile = projectile_scene.instantiate()
