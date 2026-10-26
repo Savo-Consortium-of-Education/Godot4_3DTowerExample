@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://belral6535r12" path="res://scenes/blocks/physics_cube.tscn" id="3_go7sj"]
 [ext_resource type="PackedScene" uid="uid://dmep40hy3yrkq" path="res://scenes/blocks/static_cube.tscn" id="4_7gny6"]
 [ext_resource type="PackedScene" uid="uid://bok5sxvi603ia" path="res://scenes/blocks/red_cube.tscn" id="5_2aecg"]
+[ext_resource type="Texture2D" uid="uid://1du5lona7yhf" path="res://assets/textures/grass.jpg" id="6_2os1m"]
 [ext_resource type="Script" uid="uid://dyg1kw81msklh" path="res://scripts/player.gd" id="6_6dial"]
 [ext_resource type="Script" uid="uid://bw8oarurrio22" path="res://scripts/ui.gd" id="7_7nomh"]
 [ext_resource type="Texture2D" uid="uid://c6f6smbfsenke" path="res://assets/textures/sss.png" id="8_1s4pk"]
@@ -14,6 +15,12 @@
 [sub_resource type="Environment" id="Environment_uwrxv"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uwrxv"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2y5yt"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2y5yt"]
+albedo_texture = ExtResource("6_2os1m")
+uv1_scale = Vector3(5, 5, 5)
 
 [sub_resource type="LabelSettings" id="LabelSettings_iywne"]
 font_size = 35
@@ -37,7 +44,7 @@ wait_time = 30.0
 one_shot = true
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=74916802]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.117821, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
 script = ExtResource("2_2os1m")
 min_zoom = 7.0
 max_zoom = 15.0
@@ -214,106 +221,143 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 7.5, -1)
 [node name="PhysicsCube72" parent="TowerRoot" unique_id=1627930269 instance=ExtResource("3_go7sj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 7.5, -1)
 
-[node name="PhysicsCube" parent="TowerRoot" unique_id=567394520 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube" parent="TowerRoot" unique_id=567394520 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 1)
+score_labels = []
 
-[node name="PhysicsCube2" parent="TowerRoot" unique_id=2145551226 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube2" parent="TowerRoot" unique_id=2145551226 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 0)
+score_labels = []
 
-[node name="PhysicsCube3" parent="TowerRoot" unique_id=1962566538 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube3" parent="TowerRoot" unique_id=1962566538 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -1)
+score_labels = []
 
-[node name="PhysicsCube79" parent="TowerRoot" unique_id=1280467544 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube79" parent="TowerRoot" unique_id=1280467544 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -5)
+score_labels = []
 
-[node name="PhysicsCube80" parent="TowerRoot" unique_id=1252945402 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube80" parent="TowerRoot" unique_id=1252945402 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, -5)
+score_labels = []
 
-[node name="PhysicsCube81" parent="TowerRoot" unique_id=999909521 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube81" parent="TowerRoot" unique_id=999909521 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.5, -5)
+score_labels = []
 
-[node name="PhysicsCube82" parent="TowerRoot" unique_id=590007151 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube82" parent="TowerRoot" unique_id=590007151 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.5, -5)
+score_labels = []
 
-[node name="PhysicsCube83" parent="TowerRoot" unique_id=418876093 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube83" parent="TowerRoot" unique_id=418876093 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 3.5, -5)
+score_labels = []
 
-[node name="PhysicsCube84" parent="TowerRoot" unique_id=2060399875 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube84" parent="TowerRoot" unique_id=2060399875 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 4.5, -5)
+score_labels = []
 
-[node name="PhysicsCube85" parent="TowerRoot" unique_id=1069588635 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube85" parent="TowerRoot" unique_id=1069588635 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 5.5, -5)
+score_labels = []
 
-[node name="PhysicsCube86" parent="TowerRoot" unique_id=1571442344 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube86" parent="TowerRoot" unique_id=1571442344 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 6.5, -5)
+score_labels = []
 
-[node name="PhysicsCube4" parent="TowerRoot" unique_id=737437764 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube4" parent="TowerRoot" unique_id=737437764 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1)
+score_labels = []
 
-[node name="PhysicsCube5" parent="TowerRoot" unique_id=2024677475 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube5" parent="TowerRoot" unique_id=2024677475 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+score_labels = []
 
-[node name="PhysicsCube6" parent="TowerRoot" unique_id=311857863 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube6" parent="TowerRoot" unique_id=311857863 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
+score_labels = []
 
-[node name="PhysicsCube7" parent="TowerRoot" unique_id=133271710 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube7" parent="TowerRoot" unique_id=133271710 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 1)
+score_labels = []
 
-[node name="PhysicsCube8" parent="TowerRoot" unique_id=1706558253 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube8" parent="TowerRoot" unique_id=1706558253 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 0)
+score_labels = []
 
-[node name="PhysicsCube9" parent="TowerRoot" unique_id=1821056923 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube9" parent="TowerRoot" unique_id=1821056923 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -1)
+score_labels = []
 
-[node name="PhysicsCube10" parent="TowerRoot" unique_id=1698892356 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube10" parent="TowerRoot" unique_id=1698892356 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, 1)
+score_labels = []
 
-[node name="PhysicsCube11" parent="TowerRoot" unique_id=810579589 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube11" parent="TowerRoot" unique_id=810579589 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, 0)
+score_labels = []
 
-[node name="PhysicsCube73" parent="TowerRoot" unique_id=622556949 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube73" parent="TowerRoot" unique_id=622556949 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
+score_labels = []
 
-[node name="PhysicsCube74" parent="TowerRoot" unique_id=1467362809 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube74" parent="TowerRoot" unique_id=1467362809 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 0)
+score_labels = []
 
-[node name="PhysicsCube12" parent="TowerRoot" unique_id=1764450487 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube12" parent="TowerRoot" unique_id=1764450487 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, -1)
+score_labels = []
 
-[node name="PhysicsCube13" parent="TowerRoot" unique_id=863372415 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube13" parent="TowerRoot" unique_id=863372415 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1)
+score_labels = []
 
-[node name="PhysicsCube14" parent="TowerRoot" unique_id=56641432 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube14" parent="TowerRoot" unique_id=56641432 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+score_labels = []
 
-[node name="PhysicsCube15" parent="TowerRoot" unique_id=367987007 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube15" parent="TowerRoot" unique_id=367987007 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1)
+score_labels = []
 
-[node name="PhysicsCube16" parent="TowerRoot" unique_id=2069158015 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube16" parent="TowerRoot" unique_id=2069158015 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 1)
+score_labels = []
 
-[node name="PhysicsCube17" parent="TowerRoot" unique_id=1506907649 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube17" parent="TowerRoot" unique_id=1506907649 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 0)
+score_labels = []
 
-[node name="PhysicsCube75" parent="TowerRoot" unique_id=1265781827 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube75" parent="TowerRoot" unique_id=1265781827 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0)
+score_labels = []
 
-[node name="PhysicsCube76" parent="TowerRoot" unique_id=975196772 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube76" parent="TowerRoot" unique_id=975196772 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, 0)
+score_labels = []
 
-[node name="PhysicsCube18" parent="TowerRoot" unique_id=1608794716 instance=ExtResource("4_7gny6")]
+[node name="PhysicsCube18" parent="TowerRoot" unique_id=1608794716 node_paths=PackedStringArray("score_labels") instance=ExtResource("4_7gny6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, -1)
+score_labels = []
 
-[node name="PhysicsCube77" parent="TowerRoot" unique_id=1545240522 instance=ExtResource("5_2aecg")]
+[node name="PhysicsCube77" parent="TowerRoot" unique_id=1545240522 node_paths=PackedStringArray("score_labels") instance=ExtResource("5_2aecg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, 0)
+score_labels = []
 
-[node name="PhysicsCube78" parent="TowerRoot" unique_id=227953572 instance=ExtResource("5_2aecg")]
+[node name="PhysicsCube78" parent="TowerRoot" unique_id=227953572 node_paths=PackedStringArray("score_labels") instance=ExtResource("5_2aecg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.5, 0)
+score_labels = []
 
 [node name="WorldEdge" type="StaticBody3D" parent="." unique_id=2108181570]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEdge" unique_id=1267658711]
 shape = SubResource("WorldBoundaryShape3D_uwrxv")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEdge" unique_id=1981000493]
+transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, -1, 0)
+mesh = SubResource("CylinderMesh_2y5yt")
+surface_material_override/0 = SubResource("StandardMaterial3D_2y5yt")
 
 [node name="Player" type="Node3D" parent="." unique_id=159093307]
 unique_name_in_owner = true
@@ -471,11 +515,13 @@ offset_bottom = 367.00003
 text = "GAME OVER!"
 label_settings = SubResource("LabelSettings_lbhrr")
 
-[node name="PhysicsCube" parent="." unique_id=539031919 instance=ExtResource("9_x2xxo")]
+[node name="PhysicsCube" parent="." unique_id=539031919 node_paths=PackedStringArray("score_labels") instance=ExtResource("9_x2xxo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.5, 0)
+score_labels = []
 
-[node name="PhysicsCube2" parent="." unique_id=1084628744 instance=ExtResource("10_2cbcq")]
+[node name="PhysicsCube2" parent="." unique_id=1084628744 node_paths=PackedStringArray("score_labels") instance=ExtResource("10_2cbcq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8.5, 0)
+score_labels = []
 
 [connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_game_over_timer_timeout"]
 [connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_level_timer_timeout"]

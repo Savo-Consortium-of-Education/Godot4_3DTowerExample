@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://dmep40hy3yrkq"]
 
 [ext_resource type="PackedScene" uid="uid://belral6535r12" path="res://scenes/blocks/physics_cube.tscn" id="1_eo0sl"]
+[ext_resource type="Texture2D" uid="uid://ce3caw4rbhv55" path="res://assets/models/rock_05_col.png" id="2_x5885"]
+[ext_resource type="Texture2D" uid="uid://bo7d6qeyso83v" path="res://assets/models/rock_05_col_normal.png" id="3_8lpc7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eo0sl"]
-albedo_color = Color(0.19607843, 0.19607843, 0.19607843, 1)
+albedo_texture = ExtResource("2_x5885")
+normal_enabled = true
+normal_texture = ExtResource("3_8lpc7")
 
 [node name="PhysicsCube" unique_id=567394520 instance=ExtResource("1_eo0sl")]
 score = 0
@@ -13,3 +17,21 @@ freeze = true
 
 [node name="MeshInstance3D" parent="RigidBody3D" index="1" unique_id=1529068492]
 surface_material_override/0 = SubResource("StandardMaterial3D_eo0sl")
+
+[node name="ScoreLabel3D" parent="RigidBody3D" index="2" unique_id=179087574]
+visible = false
+
+[node name="ScoreLabel3D2" parent="RigidBody3D" index="3" unique_id=1814018965]
+visible = false
+
+[node name="ScoreLabel3D3" parent="RigidBody3D" index="4" unique_id=1969555824]
+visible = false
+
+[node name="ScoreLabel3D4" parent="RigidBody3D" index="5" unique_id=2058769227]
+visible = false
+
+[node name="ScoreLabel3D5" parent="RigidBody3D" index="6" unique_id=1912787851]
+visible = false
+
+[node name="ScoreLabel3D6" parent="RigidBody3D" index="7" unique_id=1478736565]
+visible = false

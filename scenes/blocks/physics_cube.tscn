@@ -7,6 +7,7 @@
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lbhrr"]
 albedo_color = Color(0, 0, 1, 1)
+rim_tint = 0.54
 
 [node name="PhysicsCube" type="Node3D" unique_id=567394520 node_paths=PackedStringArray("score_labels")]
 script = ExtResource("1_00bb8")
