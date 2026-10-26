@@ -8,19 +8,26 @@ extends Node
 
 @onready var timer_label: Label = %TimerLabel
 
-var last_projectile = false
+@onready var ui: CanvasLayer = %UI
 
-const win_treshold = 0.7
+var victory_reached = false
+var last_projectile = false
+const win_treshold = 0.5
 
 func _ready() -> void:
+	victory_reached = false
 	last_projectile = false;
 	level_timer.start()
 
 func _on_level_timer_timeout() -> void:
-	end_game()
+	if victory_reached:
+		return
+	game_over()
 
 func _process(_delta: float) -> void:
 	if last_projectile:
+		return
+	if victory_reached:
 		return
 	
 	var time_left = level_timer.time_left;
@@ -43,10 +50,12 @@ func _physics_process(_delta: float) -> void:
 	var total_block_amount : float = blocks.size()
 	
 	var current_score : int = 0;
+	var max_possible_score: int = 0;
 	
 	# calculate fallen blocks and score
 	var num_blocks_fallen : float = 0;
 	for b in blocks:
+		max_possible_score += b.score
 		if b.has_fallen():
 			num_blocks_fallen += 1
 			current_score += b.score
@@ -56,7 +65,7 @@ func _physics_process(_delta: float) -> void:
 	
 	# end game if the set percentage amount of blocks have fallen
 	if num_blocks_fallen / total_block_amount > win_treshold:
-		end_game()
+		victory(max_possible_score, current_score)
 
 func last_projectile_fired() -> void:
 	last_projectile = true
@@ -64,5 +73,21 @@ func last_projectile_fired() -> void:
 	level_timer.wait_time = 5.0
 	level_timer.start()
 
-func end_game() -> void:
+func game_over() -> void:
 	game_over_label.visible = true
+
+func victory(max_possible_score: float, current_score: float) -> void:
+	if victory_reached:
+		return
+	
+	victory_reached = true
+	
+	var score_factor : float = current_score / max_possible_score;
+	if score_factor >= 0.9:
+		ui.show_victory_screen(3)
+	elif score_factor >= 0.75:
+		ui.show_victory_screen(2)
+	elif score_factor >= 0.5:
+		ui.show_victory_screen(1)
+	else:
+		ui.show_victory_screen(0)
