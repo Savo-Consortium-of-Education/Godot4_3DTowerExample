@@ -1,0 +1,288 @@
+[gd_scene format=3 uid="uid://b3hcgkf04ot1o"]
+
+[ext_resource type="Script" uid="uid://dl3iccq4e56wt" path="res://scripts/game_manager.gd" id="1_que50"]
+[ext_resource type="Script" uid="uid://crem32u7ln70j" path="res://scripts/camera_pivot.gd" id="2_hey2k"]
+[ext_resource type="PackedScene" uid="uid://dmep40hy3yrkq" path="res://scenes/blocks/static_cube.tscn" id="4_g2hoc"]
+[ext_resource type="PackedScene" uid="uid://bok5sxvi603ia" path="res://scenes/blocks/red_cube.tscn" id="5_fldb1"]
+[ext_resource type="Script" uid="uid://dyg1kw81msklh" path="res://scripts/player.gd" id="6_guvtl"]
+[ext_resource type="Script" uid="uid://bw8oarurrio22" path="res://scripts/ui.gd" id="7_igmy8"]
+[ext_resource type="Texture2D" uid="uid://c6f6smbfsenke" path="res://assets/textures/sss.png" id="8_wdtqu"]
+
+[sub_resource type="Environment" id="Environment_uwrxv"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uwrxv"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_iywne"]
+font_size = 35
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vtaks"]
+blend_mode = 2
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_0tnpc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lbhrr"]
+font_size = 100
+
+[node name="Root" type="Node3D" unique_id=1763233304]
+
+[node name="GameManager" type="Node" parent="." unique_id=845734786]
+unique_name_in_owner = true
+script = ExtResource("1_que50")
+
+[node name="LevelTimer" type="Timer" parent="GameManager" unique_id=2062191233]
+wait_time = 30.0
+one_shot = true
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=74916802]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.117821, 0)
+script = ExtResource("2_hey2k")
+min_zoom = 7.0
+max_zoom = 15.0
+
+[node name="MainCamera" type="Camera3D" parent="CameraPivot" unique_id=1314569151]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 10)
+environment = SubResource("Environment_uwrxv")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=946478496]
+transform = Transform3D(0.768047, 0.45782337, -0.44777405, 0, 0.699217, 0.7149095, 0.6403935, -0.54908407, 0.53703153, -10.578014, 4.764577, 3.806106)
+
+[node name="TowerRoot" type="Node" parent="." unique_id=716282404]
+
+[node name="PhysicsCube" parent="TowerRoot" unique_id=567394520 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 1)
+
+[node name="PhysicsCube2" parent="TowerRoot" unique_id=2145551226 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, 0)
+
+[node name="PhysicsCube3" parent="TowerRoot" unique_id=1962566538 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.5, -1)
+
+[node name="PhysicsCube4" parent="TowerRoot" unique_id=737437764 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1)
+
+[node name="PhysicsCube5" parent="TowerRoot" unique_id=2024677475 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="PhysicsCube6" parent="TowerRoot" unique_id=311857863 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1)
+
+[node name="PhysicsCube7" parent="TowerRoot" unique_id=133271710 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 1)
+
+[node name="PhysicsCube8" parent="TowerRoot" unique_id=1706558253 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 0)
+
+[node name="PhysicsCube9" parent="TowerRoot" unique_id=1821056923 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, -1)
+
+[node name="PhysicsCube10" parent="TowerRoot" unique_id=1698892356 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, 1)
+
+[node name="PhysicsCube11" parent="TowerRoot" unique_id=810579589 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, 0)
+
+[node name="PhysicsCube73" parent="TowerRoot" unique_id=622556949 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0)
+
+[node name="PhysicsCube74" parent="TowerRoot" unique_id=1467362809 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 0)
+
+[node name="PhysicsCube12" parent="TowerRoot" unique_id=1764450487 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.5, -1)
+
+[node name="PhysicsCube13" parent="TowerRoot" unique_id=863372415 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 1)
+
+[node name="PhysicsCube14" parent="TowerRoot" unique_id=56641432 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="PhysicsCube15" parent="TowerRoot" unique_id=367987007 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -1)
+
+[node name="PhysicsCube16" parent="TowerRoot" unique_id=2069158015 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 1)
+
+[node name="PhysicsCube17" parent="TowerRoot" unique_id=1506907649 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, 0)
+
+[node name="PhysicsCube75" parent="TowerRoot" unique_id=1265781827 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, 0)
+
+[node name="PhysicsCube76" parent="TowerRoot" unique_id=975196772 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, 0)
+
+[node name="PhysicsCube18" parent="TowerRoot" unique_id=1608794716 instance=ExtResource("4_g2hoc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1.5, -1)
+
+[node name="PhysicsCube77" parent="TowerRoot" unique_id=1545240522 instance=ExtResource("5_fldb1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, 0)
+
+[node name="PhysicsCube78" parent="TowerRoot" unique_id=227953572 instance=ExtResource("5_fldb1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.5, 0)
+
+[node name="WorldEdge" type="StaticBody3D" parent="." unique_id=2108181570]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WorldEdge" unique_id=1267658711]
+shape = SubResource("WorldBoundaryShape3D_uwrxv")
+
+[node name="Player" type="Node3D" parent="." unique_id=159093307]
+unique_name_in_owner = true
+script = ExtResource("6_guvtl")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1184832044 node_paths=PackedStringArray("stars")]
+unique_name_in_owner = true
+script = ExtResource("7_igmy8")
+stars = [NodePath("VictoryScreen/StarRoot/Star_1/Star_Visible"), NodePath("VictoryScreen/StarRoot/Star_2/Star_Visible"), NodePath("VictoryScreen/StarRoot/Star_3/Star_Visible")]
+
+[node name="ScoreLabel" type="Label" parent="UI" unique_id=619618513]
+unique_name_in_owner = true
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_iywne")
+
+[node name="ProjectileLabel" type="Label" parent="UI" unique_id=1581997597]
+unique_name_in_owner = true
+offset_top = 45.54
+offset_right = 214.0
+offset_bottom = 94.54
+text = "Projectiles: 0"
+label_settings = SubResource("LabelSettings_iywne")
+
+[node name="TimerLabel" type="Label" parent="UI" unique_id=7239493]
+unique_name_in_owner = true
+offset_left = 500.0
+offset_right = 632.0
+offset_bottom = 49.0
+text = "Time: 60s"
+label_settings = SubResource("LabelSettings_iywne")
+
+[node name="VictoryScreen" type="ColorRect" parent="UI" unique_id=1395660743]
+offset_left = 150.0
+offset_top = 75.0
+offset_right = 950.0
+offset_bottom = 575.0
+color = Color(0.27058825, 0.49803922, 0.57254905, 1)
+
+[node name="TitleLabel" type="Label" parent="UI/VictoryScreen" unique_id=893933702]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 300.0
+offset_top = 21.96
+offset_right = 432.0
+offset_bottom = 70.96
+text = "You win!"
+label_settings = SubResource("LabelSettings_iywne")
+
+[node name="StarRoot" type="Control" parent="UI/VictoryScreen" unique_id=1258950883]
+anchors_preset = 0
+offset_top = -50.0
+offset_right = 40.0
+offset_bottom = -10.0
+
+[node name="Star_1" type="TextureRect" parent="UI/VictoryScreen/StarRoot" unique_id=1202142943]
+material = SubResource("CanvasItemMaterial_vtaks")
+layout_mode = 0
+offset_left = 56.0
+offset_top = 145.0
+offset_right = 262.47705
+offset_bottom = 342.0
+texture = ExtResource("8_wdtqu")
+expand_mode = 1
+
+[node name="Star_Visible" type="TextureRect" parent="UI/VictoryScreen/StarRoot/Star_1" unique_id=2071535798]
+visible = false
+material = SubResource("CanvasItemMaterial_0tnpc")
+layout_mode = 0
+offset_right = 206.47705
+offset_bottom = 197.0
+texture = ExtResource("8_wdtqu")
+expand_mode = 1
+
+[node name="Star_2" type="TextureRect" parent="UI/VictoryScreen/StarRoot" unique_id=2019834016]
+material = SubResource("CanvasItemMaterial_vtaks")
+layout_mode = 0
+offset_left = 291.2989
+offset_top = 145.0
+offset_right = 497.77594
+offset_bottom = 342.0
+texture = ExtResource("8_wdtqu")
+expand_mode = 1
+
+[node name="Star_Visible" type="TextureRect" parent="UI/VictoryScreen/StarRoot/Star_2" unique_id=696517635]
+visible = false
+material = SubResource("CanvasItemMaterial_0tnpc")
+layout_mode = 0
+offset_right = 206.47705
+offset_bottom = 197.0
+texture = ExtResource("8_wdtqu")
+expand_mode = 1
+
+[node name="Star_3" type="TextureRect" parent="UI/VictoryScreen/StarRoot" unique_id=311053119]
+material = SubResource("CanvasItemMaterial_vtaks")
+layout_mode = 0
+offset_left = 528.2989
+offset_top = 145.0
+offset_right = 734.77594
+offset_bottom = 342.0
+texture = ExtResource("8_wdtqu")
+expand_mode = 1
+
+[node name="Star_Visible" type="TextureRect" parent="UI/VictoryScreen/StarRoot/Star_3" unique_id=860599880]
+visible = false
+material = SubResource("CanvasItemMaterial_0tnpc")
+layout_mode = 0
+offset_right = 206.47705
+offset_bottom = 197.0
+texture = ExtResource("8_wdtqu")
+expand_mode = 1
+
+[node name="RetryButton" type="Button" parent="UI/VictoryScreen" unique_id=142430392]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 343.0
+offset_right = 352.0
+offset_bottom = 459.0
+text = "Retry"
+
+[node name="ExitToMenuButton" type="Button" parent="UI/VictoryScreen" unique_id=387218237]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 343.0
+offset_right = 531.0
+offset_bottom = 459.0
+text = "Exit to Menu"
+
+[node name="CrossHairControl" type="Control" parent="UI" unique_id=521158230]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 0
+offset_left = 500.0
+offset_top = 250.0
+offset_right = 501.0
+offset_bottom = 251.0
+
+[node name="VerticalLine2D" type="Line2D" parent="UI/CrossHairControl" unique_id=754397658]
+points = PackedVector2Array(4, 0, 0, 0)
+width = 100.0
+
+[node name="HorizontalLine2D" type="Line2D" parent="UI/CrossHairControl" unique_id=756011313]
+position = Vector2(2, -3)
+points = PackedVector2Array(0, 4, 0, 0)
+width = 100.0
+
+[node name="GameOverLabel" type="Label" parent="UI" unique_id=892076724]
+unique_name_in_owner = true
+visible = false
+offset_left = 250.0
+offset_top = 230.0
+offset_right = 851.00024
+offset_bottom = 367.00003
+text = "GAME OVER!"
+label_settings = SubResource("LabelSettings_lbhrr")
+
+[connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_game_over_timer_timeout"]
+[connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_level_timer_timeout"]
+[connection signal="pressed" from="UI/VictoryScreen/RetryButton" to="UI" method="_on_retry_button_pressed"]
+[connection signal="pressed" from="UI/VictoryScreen/ExitToMenuButton" to="UI" method="_on_exit_to_menu_button_pressed"]
