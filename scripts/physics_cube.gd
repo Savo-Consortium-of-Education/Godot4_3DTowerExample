@@ -1,10 +1,10 @@
 extends Node3D
 
 @export var fall_height := -1.0
+@export var score: int
+@export var score_labels: Array[Node]
 
 @onready var body: RigidBody3D = $RigidBody3D
-
-@export var score: int;
 
 var original_y = 0;
 
@@ -22,3 +22,6 @@ func has_tipped_over() -> bool:
 func _ready() -> void:
 	original_y = body.global_position.y
 	add_to_group("tower_blocks")
+	
+	for l in score_labels:
+		l.text = str(score)

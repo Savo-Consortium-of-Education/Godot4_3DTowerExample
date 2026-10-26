@@ -1,17 +1,17 @@
 [gd_scene format=3 uid="uid://belral6535r12"]
 
 [ext_resource type="Script" uid="uid://ch0jv3e5perew" path="res://scripts/physics_cube.gd" id="1_00bb8"]
+[ext_resource type="ArrayMesh" uid="uid://baluco4wtnsuy" path="res://assets/models/block.fbx" id="2_e1k81"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uk3l0"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_uk3l0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lbhrr"]
 albedo_color = Color(0, 0, 1, 1)
 
-[node name="PhysicsCube" type="Node3D" unique_id=567394520]
+[node name="PhysicsCube" type="Node3D" unique_id=567394520 node_paths=PackedStringArray("score_labels")]
 script = ExtResource("1_00bb8")
 score = 10
+score_labels = [NodePath("RigidBody3D/ScoreLabel3D"), NodePath("RigidBody3D/ScoreLabel3D2"), NodePath("RigidBody3D/ScoreLabel3D3"), NodePath("RigidBody3D/ScoreLabel3D4"), NodePath("RigidBody3D/ScoreLabel3D5"), NodePath("RigidBody3D/ScoreLabel3D6")]
 
 [node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1348445736]
 mass = 10.0
@@ -20,9 +20,50 @@ contact_monitor = true
 max_contacts_reported = 10
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=629496723]
-transform = Transform3D(1.05, 0, 0, 0, 1.05, 0, 0, 0, 1.05, 0, 0, 0)
 shape = SubResource("BoxShape3D_uk3l0")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1529068492]
-mesh = SubResource("BoxMesh_uk3l0")
+mesh = ExtResource("2_e1k81")
 surface_material_override/0 = SubResource("StandardMaterial3D_lbhrr")
+
+[node name="ScoreLabel3D" type="Label3D" parent="RigidBody3D" unique_id=179087574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.505)
+outline_modulate = Color(0.32172796, 0.32172796, 0.32172796, 1)
+text = "10"
+font_size = 80
+outline_size = 30
+
+[node name="ScoreLabel3D2" type="Label3D" parent="RigidBody3D" unique_id=1814018965]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, -0.505)
+outline_modulate = Color(0.32172796, 0.32172796, 0.32172796, 1)
+text = "10"
+font_size = 80
+outline_size = 30
+
+[node name="ScoreLabel3D3" type="Label3D" parent="RigidBody3D" unique_id=1969555824]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.505, 0, 0)
+outline_modulate = Color(0.32172796, 0.32172796, 0.32172796, 1)
+text = "10"
+font_size = 80
+outline_size = 30
+
+[node name="ScoreLabel3D4" type="Label3D" parent="RigidBody3D" unique_id=2058769227]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.505, 0, 0)
+outline_modulate = Color(0.32172796, 0.32172796, 0.32172796, 1)
+text = "10"
+font_size = 80
+outline_size = 30
+
+[node name="ScoreLabel3D5" type="Label3D" parent="RigidBody3D" unique_id=1912787851]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.505, 0)
+outline_modulate = Color(0.32172796, 0.32172796, 0.32172796, 1)
+text = "10"
+font_size = 80
+outline_size = 30
+
+[node name="ScoreLabel3D6" type="Label3D" parent="RigidBody3D" unique_id=1478736565]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.505, 0)
+outline_modulate = Color(0.32172796, 0.32172796, 0.32172796, 1)
+text = "10"
+font_size = 80
+outline_size = 30
