@@ -40,9 +40,6 @@ func _process(_delta: float) -> void:
 
 func _physics_process(_delta: float) -> void:
 	
-	if Input.is_action_just_pressed("reset_game"):
-		get_tree().reload_current_scene()
-	
 	if get_tree() == null:
 		return
 		

@@ -366,8 +366,9 @@ label_settings = SubResource("LabelSettings_iywne")
 
 [node name="StarRoot" type="Control" parent="UI/VictoryScreen" unique_id=1258950883]
 anchors_preset = 0
+offset_top = -50.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = -10.0
 
 [node name="Star_1" type="TextureRect" parent="UI/VictoryScreen/StarRoot" unique_id=1202142943]
 material = SubResource("CanvasItemMaterial_vtaks")
@@ -426,6 +427,22 @@ offset_bottom = 197.0
 texture = ExtResource("8_1s4pk")
 expand_mode = 1
 
+[node name="RetryButton" type="Button" parent="UI/VictoryScreen" unique_id=142430392]
+layout_mode = 0
+offset_left = 236.0
+offset_top = 343.0
+offset_right = 352.0
+offset_bottom = 459.0
+text = "Retry"
+
+[node name="ExitToMenuButton" type="Button" parent="UI/VictoryScreen" unique_id=387218237]
+layout_mode = 0
+offset_left = 415.0
+offset_top = 343.0
+offset_right = 531.0
+offset_bottom = 459.0
+text = "Exit to Menu"
+
 [node name="CrossHairControl" type="Control" parent="UI" unique_id=521158230]
 unique_name_in_owner = true
 layout_mode = 3
@@ -462,3 +479,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8.5, 0)
 
 [connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_game_over_timer_timeout"]
 [connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_level_timer_timeout"]
+[connection signal="pressed" from="UI/VictoryScreen/RetryButton" to="UI" method="_on_retry_button_pressed"]
+[connection signal="pressed" from="UI/VictoryScreen/ExitToMenuButton" to="UI" method="_on_exit_to_menu_button_pressed"]
