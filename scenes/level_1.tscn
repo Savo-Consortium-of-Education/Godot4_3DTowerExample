@@ -55,7 +55,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 10)
 environment = SubResource("Environment_uwrxv")
 
 [node name="Sun" type="DirectionalLight3D" parent="." unique_id=946478496]
-transform = Transform3D(0.768047, 0.45782337, -0.44777405, 0, 0.699217, 0.7149095, 0.6403935, -0.54908407, 0.53703153, -10.578014, 4.764577, 3.806106)
+transform = Transform3D(0.768047, 0.4578234, -0.44777402, 0, 0.699217, 0.7149095, 0.6403935, -0.54908407, 0.53703153, -10.578014, 4.764577, 3.806106)
+shadow_enabled = true
+shadow_opacity = 0.6
+shadow_blur = 1.5
 
 [node name="TowerRoot" type="Node" parent="." unique_id=716282404]
 
