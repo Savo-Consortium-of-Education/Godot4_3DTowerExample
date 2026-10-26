@@ -6,7 +6,10 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_uk3l0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lbhrr"]
-albedo_color = Color(0, 0, 1, 1)
+albedo_color = Color(0.49632627, 0.6586701, 1, 1)
+metallic = 0.1
+metallic_specular = 0.7
+roughness = 0.4
 rim_tint = 0.54
 
 [node name="PhysicsCube" type="Node3D" unique_id=567394520 node_paths=PackedStringArray("score_labels")]
