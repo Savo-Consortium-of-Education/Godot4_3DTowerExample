@@ -11,8 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://c6f6smbfsenke" path="res://assets/textures/sss.png" id="8_1s4pk"]
 [ext_resource type="PackedScene" uid="uid://cujhmjgkx5gb8" path="res://scenes/blocks/golden_cube.tscn" id="9_x2xxo"]
 [ext_resource type="PackedScene" uid="uid://bxqutfdp02qp7" path="res://scenes/blocks/explosive_cube.tscn" id="10_2cbcq"]
-
-[sub_resource type="Environment" id="Environment_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://cg3m5qnyxjev4" path="res://sky/examples/sky.tscn" id="12_go7sj"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uwrxv"]
 
@@ -52,13 +51,6 @@ max_zoom = 15.0
 [node name="MainCamera" type="Camera3D" parent="CameraPivot" unique_id=1314569151]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 10)
-environment = SubResource("Environment_uwrxv")
-
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=946478496]
-transform = Transform3D(0.768047, 0.4578234, -0.44777402, 0, 0.699217, 0.7149095, 0.6403935, -0.54908407, 0.53703153, -10.578014, 4.764577, 3.806106)
-shadow_enabled = true
-shadow_opacity = 0.6
-shadow_blur = 1.5
 
 [node name="TowerRoot" type="Node" parent="." unique_id=716282404]
 
@@ -358,7 +350,7 @@ score_labels = []
 shape = SubResource("WorldBoundaryShape3D_uwrxv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="WorldEdge" unique_id=1981000493]
-transform = Transform3D(30, 0, 0, 0, 1, 0, 0, 0, 30, 0, -1, 0)
+transform = Transform3D(50, 0, 0, 0, 1, 0, 0, 0, 50, 0, -1, 0)
 mesh = SubResource("CylinderMesh_2y5yt")
 surface_material_override/0 = SubResource("StandardMaterial3D_2y5yt")
 
@@ -526,7 +518,15 @@ score_labels = []
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 8.5, 0)
 score_labels = []
 
+[node name="Sky" parent="." unique_id=680005034 instance=ExtResource("12_go7sj")]
+
+[node name="DirectionalLight3D" parent="Sky" index="1" unique_id=927677199]
+shadow_opacity = 0.7
+shadow_blur = 2.0
+
 [connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_game_over_timer_timeout"]
 [connection signal="timeout" from="GameManager/LevelTimer" to="GameManager" method="_on_level_timer_timeout"]
 [connection signal="pressed" from="UI/VictoryScreen/RetryButton" to="UI" method="_on_retry_button_pressed"]
 [connection signal="pressed" from="UI/VictoryScreen/ExitToMenuButton" to="UI" method="_on_exit_to_menu_button_pressed"]
+
+[editable path="Sky"]
