@@ -1,0 +1,19 @@
+extends ColorRect
+
+
+func load_level(level_num: int) -> void:
+	print("Load Level " + str(level_num))
+	
+	get_tree().change_scene_to_file("res://scenes/level_" + str(level_num) + ".tscn")
+
+func _on_level_1_button_pressed() -> void:
+	load_level(1)
+	
+func _on_level_2_button_pressed() -> void:
+	load_level(2)
+	
+func _on_level_3_button_pressed() -> void:
+	load_level(3)
+
+func _on_exit_game_button_pressed() -> void:
+	get_tree().quit()
