@@ -2,9 +2,16 @@
 
 [ext_resource type="PackedScene" uid="uid://belral6535r12" path="res://scenes/blocks/physics_cube.tscn" id="1_qh0yn"]
 [ext_resource type="Script" uid="uid://bnhkrbtd5j4ho" path="res://scripts/explosive_cube.gd" id="2_r7woe"]
+[ext_resource type="Shader" uid="uid://cuqu17hqflwmu" path="res://shaders/explosive_cube.gdshader" id="3_kg31w"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qh0yn"]
-albedo_color = Color(1, 0.5176471, 0.22352941, 1)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kg31w"]
+render_priority = 0
+shader = ExtResource("3_kg31w")
+shader_parameter/color = Color(1, 0.56078434, 0, 1)
+shader_parameter/glow_color = Color(0.58431375, 0, 0, 1)
+shader_parameter/glow_min = 5.0
+shader_parameter/glow_max = 100.0
+shader_parameter/pulse_speed = 4.0
 
 [node name="PhysicsCube" unique_id=567394520 instance=ExtResource("1_qh0yn")]
 script = ExtResource("2_r7woe")
@@ -12,6 +19,6 @@ explosion_radius = 5.0
 explosion_force = 200.0
 
 [node name="MeshInstance3D" parent="RigidBody3D" parent_id_path=PackedInt32Array(1348445736) index="1" unique_id=1529068492]
-surface_material_override/0 = SubResource("StandardMaterial3D_qh0yn")
+surface_material_override/0 = SubResource("ShaderMaterial_kg31w")
 
 [connection signal="body_entered" from="RigidBody3D" to="." method="_on_rigid_body_3d_body_entered"]
