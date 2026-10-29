@@ -22,6 +22,16 @@ offset_right = 219.0
 offset_bottom = 286.0
 text = "Level 1"
 
+[node name="TopScoreLabel" type="Label" parent="CanvasLayer/MainWindow/Level1Button" unique_id=1051099838]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 89.0
+offset_right = 110.0
+offset_bottom = 112.0
+text = "Top Score: ???"
+horizontal_alignment = 1
+
 [node name="Level2Button" type="Button" parent="CanvasLayer/MainWindow" unique_id=11279759]
 layout_mode = 0
 offset_left = 316.0
@@ -30,6 +40,16 @@ offset_right = 431.0
 offset_bottom = 286.0
 text = "Level 2"
 
+[node name="TopScoreLabel" type="Label" parent="CanvasLayer/MainWindow/Level2Button" unique_id=1369095157]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 89.0
+offset_right = 110.0
+offset_bottom = 112.0
+text = "Top Score: ???"
+horizontal_alignment = 1
+
 [node name="Level3Button" type="Button" parent="CanvasLayer/MainWindow" unique_id=912343299]
 layout_mode = 0
 offset_left = 521.0
@@ -37,6 +57,16 @@ offset_top = 171.0
 offset_right = 636.0
 offset_bottom = 286.0
 text = "Level 3"
+
+[node name="TopScoreLabel" type="Label" parent="CanvasLayer/MainWindow/Level3Button" unique_id=1195802834]
+visible = false
+layout_mode = 0
+offset_left = 4.0
+offset_top = 89.0
+offset_right = 110.0
+offset_bottom = 112.0
+text = "Top Score: ???"
+horizontal_alignment = 1
 
 [node name="ExitGameButton" type="Button" parent="CanvasLayer/MainWindow" unique_id=846156024]
 layout_mode = 0

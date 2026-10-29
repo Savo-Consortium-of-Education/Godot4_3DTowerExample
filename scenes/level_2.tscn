@@ -28,6 +28,7 @@ font_size = 100
 [node name="GameManager" type="Node" parent="." unique_id=845734786]
 unique_name_in_owner = true
 script = ExtResource("1_que50")
+level_number = 2
 
 [node name="LevelTimer" type="Timer" parent="GameManager" unique_id=2062191233]
 wait_time = 30.0

@@ -57,6 +57,7 @@ scale_curve = SubResource("CurveTexture_go7sj")
 [node name="GameManager" type="Node" parent="." unique_id=845734786]
 unique_name_in_owner = true
 script = ExtResource("1_2y5yt")
+level_number = 1
 
 [node name="LevelTimer" type="Timer" parent="GameManager" unique_id=2062191233]
 wait_time = 30.0
