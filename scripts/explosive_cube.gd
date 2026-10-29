@@ -13,6 +13,7 @@ func _on_rigid_body_3d_body_entered(target_body: Node) -> void:
 func explode() -> void:
 	# instantiate explosion
 	var explosion = explosion_scene.instantiate()
+	explosion.camera_pivot = %CameraPivot
 	explosion.add_to_group("vfx")
 	# Add to current scene
 	get_tree().current_scene.add_child(explosion)
