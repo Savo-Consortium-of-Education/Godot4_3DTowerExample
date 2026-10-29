@@ -3,12 +3,21 @@ extends "res://scripts/physics_cube.gd"
 @export var explosion_radius: float = 5.0
 @export var explosion_force: float = 200;
 
+var explosion_scene = preload("res://scenes/explosion.tscn")
+
 func _on_rigid_body_3d_body_entered(target_body: Node) -> void:
 	if target_body.get_parent().is_in_group("projectiles"):
 		print("Projectile hit!")
 		explode()
 		
 func explode() -> void:
+	# instantiate explosion
+	var explosion = explosion_scene.instantiate()
+	explosion.add_to_group("vfx")
+	# Add to current scene
+	get_tree().current_scene.add_child(explosion)
+	explosion.global_position = global_position
+	explosion.fire()
 	
 	var space_state = get_world_3d().direct_space_state
 

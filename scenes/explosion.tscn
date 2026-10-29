@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://cgaa1qhpta65p"]
+
+[ext_resource type="Script" uid="uid://bfcugqlok00j2" path="res://scripts/explosion.gd" id="1_17npe"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_go7sj"]
+vertex_color_use_as_albedo = true
+emission_enabled = true
+emission = Color(1, 0.43529412, 0.18039216, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_3oo6d"]
+material = SubResource("StandardMaterial3D_go7sj")
+
+[sub_resource type="Curve" id="Curve_17npe"]
+_data = [Vector2(0, 1), 0.0, 0.15027855, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_nfeox"]
+offsets = PackedFloat32Array(0, 0.07098766, 0.1388889, 0.2037037, 0.2808642, 0.3611111, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 0, 1, 1, 0.87469876, 0.01927711, 1, 1, 0.13333334, 0.13333334, 1, 0.38095248, 0.050793663, 0.050793663, 1, 0, 0, 0, 1, 0.45882353, 0.45882353, 0.4627451, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7gny6"]
+vertex_color_use_as_albedo = true
+emission = Color(1, 0.43529412, 0.18039216, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_aw4cw"]
+material = SubResource("StandardMaterial3D_7gny6")
+
+[node name="Explosion" type="Node3D" unique_id=999824139]
+script = ExtResource("1_17npe")
+
+[node name="Explosion" type="CPUParticles3D" parent="." unique_id=1588840297]
+cast_shadow = 0
+emitting = false
+amount = 50
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+lifetime_randomness = 0.2
+mesh = SubResource("SphereMesh_3oo6d")
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector3(0, 0, 0)
+initial_velocity_min = 35.0
+initial_velocity_max = 55.0
+linear_accel_max = 100.0
+damping_min = 28.022
+damping_max = 100.0
+scale_amount_min = 3.0
+scale_amount_max = 5.0
+scale_amount_curve = SubResource("Curve_17npe")
+color_ramp = SubResource("Gradient_nfeox")
+
+[node name="Smoke" type="CPUParticles3D" parent="." unique_id=131704425]
+emitting = false
+amount = 50
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+lifetime_randomness = 0.4
+mesh = SubResource("SphereMesh_aw4cw")
+emission_shape = 1
+emission_sphere_radius = 1.0
+spread = 180.0
+gravity = Vector3(0, 50, 0)
+initial_velocity_min = 10.0
+initial_velocity_max = 15.0
+linear_accel_max = 100.0
+damping_min = 28.022
+damping_max = 100.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+scale_amount_curve = SubResource("Curve_17npe")
+color_ramp = SubResource("Gradient_nfeox")
+
+[connection signal="finished" from="Explosion" to="." method="_on_explosion_finished"]
