@@ -10,6 +10,9 @@ extends Node
 
 @onready var ui: CanvasLayer = %UI
 
+@onready var save = %Save
+
+var current_level: int = -1
 var victory_reached = false
 var last_projectile = false
 const win_treshold = 0.5
@@ -78,6 +81,13 @@ func victory(max_possible_score: float, current_score: float) -> void:
 		return
 	
 	victory_reached = true
+	
+	var score_key = "level" + str(current_level) + "score"
+	var old_score: int = save.get_int(score_key)
+	
+	if current_score > old_score:
+		save.set_int(score_key, current_score)
+		save.save_game()
 	
 	var score_factor : float = current_score / max_possible_score;
 	if score_factor >= 0.9:
